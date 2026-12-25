@@ -49,7 +49,7 @@ export function controls(
   window.addEventListener('blur', stop)
   document.addEventListener('visibilitychange', stop)
   window.addEventListener('keydown', (e) => {
-    if (e.repeat || dialog.open || e.altKey || e.ctrlKey || e.metaKey) return
+    if (document.querySelector("#book[open]") || e.repeat || dialog.open || e.altKey || e.ctrlKey || e.metaKey) return
     if (e.code === 'KeyM') {
       stop()
       ui.show()
@@ -128,7 +128,7 @@ export function controls(
   return {
     stop,
     get paused() {
-      return dialog.open || ui.map.open || document.hidden
+      return !!document.querySelector("#book[open]") || dialog.open || ui.map.open || document.hidden
     },
     sample: () => ({
       x: axis.x + held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft'),

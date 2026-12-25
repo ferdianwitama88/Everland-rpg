@@ -63,7 +63,7 @@ function shelf(b: Batch, x: number, id: Building['id']) {
     }
   }
 }
-export function interior(site: Building) {
+export function interior(site: Building, suite=false) {
   const root = new T.Group(),
     solids: Box[] = []
   const block = (x: number, z: number, w: number, d: number) => solids.push({ x, z, w, d })
@@ -73,7 +73,7 @@ export function interior(site: Building) {
   for (let i = 0; i < 19; i++)
     b.box([oak, '#c98451', '#c67a46'][i % 3], 0, -0.041, -3.872 + i * 0.43, 10.014, 0.081, 0.422)
   for (const s of [-1, 1]) {
-    b.box(bark, 4.967 * s, 0.189, 0, 0.21, 0.574, 8.124)
+    b.box(bark, suite&&s>0?8.967:4.967 * s, 0.189, 0, 0.21, 0.574, 8.124)
     b.box(timber, 3.023 * s, 0.163, 3.989, 3.99, 0.329, 0.223)
     b.box(oak, s * 1.042, 0.524, 3.981, 0.287, 1.072, 0.291)
     b.rock(gold, s * 1.042, 1.13, 3.981, 0.177)
@@ -95,6 +95,17 @@ export function interior(site: Building) {
   for (const u of [-1.184, 0, 1.184]) wall.box(timber, u, 2.372, -3.708, 0.103, 2.231, 0.176)
   for (const h of [1.3, 2.663, 3.477]) wall.box(timber, 0, h, -3.698, 2.534, 0.103, 0.189)
   for (const s of [-1, 1]) wall.box(color, s * 1.053, 2.331, -3.549, 0.389, 2.177, 0.125, 0, 0, -s * 0.117)
+  if(suite){
+    b.box('#683933',7,-.289,0,4,.471,8.277)
+    for(let i=0;i<19;i++)b.box(i%2?oak:'#c98451',7,-.041,-3.872+i*.43,4,.081,.422)
+    b.box('#298183',6.68,.01,.2,2.92,.021,5.6)
+    b.box(timber,7,.163,3.989,4,.329,.223)
+    wall.box('#f4d2a4',7,1.892,-3.992,4,3.813,.21)
+    for(const y of [.307,1.206,3.789])wall.box(timber,7,y,-3.82,4,.185,.21)
+    wall.box(oak,8.88,1.894,-3.819,.209,3.805,.212)
+    shelf(b,7,'home')
+    block(7,-3.45,2.32,1)
+  }
   const backdrop = wall.mesh()
   root.add(backdrop)
   // Dedicated furnishings share only the room envelope and safe central aisle.

@@ -48,22 +48,6 @@ export function districts(land: Batch, b: Batch, solids: Box[]) {
         v = -7.46 + 1.184 * j
       land.box('#894028', u, 0.007, v, 1.097, 0.042, 1.142)
       for (const s of [-1, 0, 1]) land.box('#b06238', u + 0.338 * s, 0.037, v, 0.279, 0.06, 1.046)
-      if (i === 2 || (i === 3 && j > 2)) continue
-      for (const s of [-1, 1]) {
-        const q = u + 0.244 * s
-        if (i === 1) b.rock('#ff9d27', q, 0.157, v, 0.18, 0.168, 0.18)
-        for (let k = -1; k < 2; k++)
-          b.rock(
-            k ? '#458338' : '#a3c73c',
-            q + k * 0.086,
-            0.194 + 0.05 * i,
-            v,
-            0.093,
-            0.189 + 0.05 * i,
-            0.104,
-            -k * 0.619,
-          )
-      }
     }
   // Straw guardian, hay bales and trough
   block(-10.19, -6.28, 0.51, 0.41)

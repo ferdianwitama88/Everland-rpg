@@ -25,9 +25,9 @@ for (const touch of [false, true])
         type: 'touchStart' | 'touchMove' | 'touchEnd',
         ...touchPoints: { x: number; y: number; id: number }[]
       ) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
-      const start = { x: 73, y: 759, id: 1 },
-        run = { x: 337, y: 780, id: 2 },
-        move = { ...start, y: 718 }
+      const start = { x: 73, y: 720, id: 1 },
+        run = { x: 337, y: 733, id: 2 },
+        move = { ...start, y: 675 }
       await points('touchStart', start)
       await points('touchStart', start, run)
       await points('touchMove', move, run)

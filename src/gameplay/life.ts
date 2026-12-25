@@ -1,3 +1,5 @@
+import {blocks} from '../core/motion'
+import {footprint} from '../world/decor'
 import {rules,crops,products,items,prices,neighbours,type Item} from '../config/content'
 import {type Game,add,take,work,xp,demand,spend,level} from './state'
 export const season=(s:Game)=>Math.floor((s.day-1)/rules.seasonDays)%4
@@ -83,5 +85,6 @@ spend(s,{barn:rules.barnCost,farm:rules.farmCost,expanded:rules.homeCost,glass:1
 }
 export function furnish(s:Game,i:number,k:'Lamp'|'Chair',rotation:number){
 demand(i<(s.expanded?8:4)&&!s.decor[i].item,'Occupied or outside the floor plan.')
+demand(!blocks(s,[footprint(i)],s.expanded?'suite':true),'Move away from this spot before placing.')
 take(s,k);s.decor[i]={item:k,rotation}
 }

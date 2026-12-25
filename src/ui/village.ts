@@ -1,3 +1,4 @@
+import {regions} from '../config/content'
 import { areas, buildings, distance, door, roads } from '../world/plan'
 import type { Zones } from '../world/zones'
 import { tune } from '../config/tuning'
@@ -46,6 +47,7 @@ export function villageUI(zones: Zones) {
   }
   function update() {
     const site = zones.current
+    if(zones.region>=0){change(title,regions[zones.region][0]);bubble.hidden=button.hidden=caption.hidden=true;return}
     change(title, site?.name ?? 'Greenvale Village')
     const action = zones.action
     button.hidden = !action
