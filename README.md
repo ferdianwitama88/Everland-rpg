@@ -1,5 +1,6 @@
 # Everland · A New Life
 
+[Play the Greenvale review build](https://ferdianwitama88.github.io/Everland-rpg/)
 
 ![Greenvale in Chromium](docs/greenvale.jpg)
 
