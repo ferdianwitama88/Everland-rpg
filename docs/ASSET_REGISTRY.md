@@ -11,3 +11,14 @@ All designs below are original to Everland. Project copyright reserved, with no 
 
 Keep licenses with any future outsourced content. Runtime dependency Three.js is MIT, see public/THREE-LICENSE.txt.
 - greenvale-review · docs/greenvale.jpg, Chromium capture of this project, documentation only.
+
+## M2 additions
+All items below are original, local procedural assets under the same rights as Greenvale. No new third-party files, textures or runtime packages were added.
+
+| ID | File | Production details |
+|---|---|---|
+| valley-plan | src/world/plan.ts, src/ui/village.ts | SVG directory from the same roads, buildings, pond and bridge coordinates used in the scene. |
+| trade-signs | src/world/facade.ts | Palette meshes for gable emblems, striped canopies, kiln chimneys, clocks and pennants. |
+| village-districts | src/world/districts.ts | Crop rows, fenced pasture, scarecrow, stalls, pond, fountain and garlands. Occluders fade independently. |
+| interiors | src/world/room.ts | Ten layouts from reusable cutaway walls, windows, rugs, workbenches, tables, beds, books, hearths and lamps. Animated firelight. |
+| neighbours | src/entities/residents.ts | Four headwear and hair variants, solid vertex colors, idle movement and procedural turning. No animation clips. |

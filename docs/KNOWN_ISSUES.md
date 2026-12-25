@@ -1,5 +1,7 @@
-# Known issues
-- Resolved · The Pages settings API denied activation, but creating gh-pages enabled root deployment automatically. The deployed build was checked.
-- No physical phone or Safari measurements. Chromium software WebGL on two virtual CPUs is slow. Current static sun shadows do not change with time. The contact shadow approximates a moving player.
-- Vite warns about the minified Three.js module over 500 kB. Compressed transfer estimate is approximately 138 kB for this chunk.
-- Simple rectangular collision can leave some space around curved props. Doorways are closed. Reload resets position. No audio or save data exists in this milestone.
+# Known issues and scope
+
+- No physical Android, iOS Safari or Windows measurements yet. Chromium on Cloud renders WebGL in software. Do not infer hardware FPS from automated test times.
+- The exterior uses a static sun shadow per visit. The hero has a contact shadow. Rectangular collision can leave a gap beside curved decorations. Small props may briefly overlap the player silhouette from some angles.
+- Vite warns about the Three.js chunk over 500 kB. The minified module is about 546 kB before compression.
+- Browser refresh restarts at the main bridge. This build has no persistence, shop transactions, farm simulation, quest state or NPC schedules. Existing greetings are proximity cues only.
+- Pages deploys from gh-pages at root. An earlier HTTP 403 during settings setup was resolved by branch deployment.

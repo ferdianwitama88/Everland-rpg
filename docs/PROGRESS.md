@@ -1,5 +1,5 @@
-# M2 · Greenvale Village
-M2.A implemented. Village roads, 10 facades, terrain, two bridges, five outdoor districts. Eight Vitest tests including route search passed. Production build passed after removing an unused import.
-Next steps are interiors and transitions, then resident stand-ins, visual and browser audits and Pages deployment. Physical mobile performance remains unknown. No M3 systems yet.
+# M2.C · Greenvale validation
 
-M2.B implemented. Added furnished interiors, map, camera and lighting changes at doors. Nine automated checks passed including 20 round trips and room geometry disposal. Browser and resident checks follow in M2.C.
+M2.A and B are implemented. All ten door approaches are connected by road. The garden, paddock, pond, market and plaza are reachable. Zone visits use a single cached exterior and a disposable interior.
+M2.C adds 14 resident stand-ins and occlusion fixes. TypeScript, production build and 10 Vitest tests passed. Full browser regression and publication are being checked. Device performance and long-session profiling are pending.
+Next action is to record the browser report and verify the Pages revision. M3 work has not started.

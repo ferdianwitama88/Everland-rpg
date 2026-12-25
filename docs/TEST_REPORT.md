@@ -7,3 +7,10 @@
 
 ## Public delivery
 Verified GitHub Pages reported built for 5d4a896 from main 1c0f41e. HTTP GET returned 200 at the published project URL. A TLS-verified curl comparison matched the HTML, both JS files, stylesheet, SVG and GLB byte for byte against dist. Chromium on Cloud did not trust the local proxy CA, so the additional hosted touch smoke test used a disposable browser context ignoring TLS errors. The hosted scene rendered at 390 × 844 and reached Idle. No application security settings were changed.
+
+## M2 · Scope and simulation audit
+
+- Verified 10 Vitest checks and strict Vite build. Includes five movement tests, GLB validation, bridge traversal through the actual scene, reachability, repeat visits and greeting changes.
+- Search at quarter-unit steps from spawn reached all ten door landings using only roads and bridges. The free-movement search reached all five outdoor points. Water excluded the pond center.
+- Entered every building twice in simulation. Each cycle used a valid spawn clear of the exit trigger, walked to the exit and restored the correct exterior landing. Each disposable room mesh emitted its geometry release event. This check does not establish leak-free behavior in a long device session.
+- Reviewed six camera positions in the dev build. Moved Mira to clear Rowan at spawn. Added lamp, kiosk and pennant fading, shifted festival poles away from roofs, and marked the active door on approach. Added an in-room exit cue.
