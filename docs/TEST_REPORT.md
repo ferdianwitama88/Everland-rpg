@@ -20,3 +20,9 @@ Verified GitHub Pages reported built for 5d4a896 from main 1c0f41e. HTTP GET ret
 - Verified 3/3 Playwright scenarios in Chromium with software WebGL on the production build. The first run exposed an ambiguous pause test selector after adding a second dialog. Scoped the check to the resume control and reran the complete suite. No page errors, error-level console messages or failing HTTP response checks in the final run.
 - Tested movement, camera rotation, zoom and reset, pause, time freeze, resume, multi-touch sprint and landscape resizing. The village scenario checked Mira's greeting, the 15-place directory at 390 × 844, a keyboard approach to the front door, touch entry and a keyboard return from the teal mat after resizing. Reviewed captures of the directory, arrival, interior and return.
 - Recorded 103,567 triangles in 73 draw calls at the initial 1024 × 640 view and 74,609 in 53 calls at 390 × 844. Tests use reduced pixel density. Hardware frame rate, mobile thermal behavior and long-session memory use remain pending.
+
+### M2 public delivery
+
+GitHub Pages reported built for gh-pages revision 4510a60 from main 015165e. TLS-verified downloads matched the production HTML at the root and all seven deployed application files byte for byte, including the Three.js license and Rowan GLB.
+
+A separate Chromium touch smoke test at [the public URL](https://ferdianwitama88.github.io/Everland-rpg/) rendered Greenvale at 390 × 844, displayed Mira's greeting, opened the map with 15 entries and closed it. All observed HTTP responses were 200 with no error-level browser or page events. As with M1, this disposable browser context bypassed the Cloud proxy certificate issue. The independent curl checks used normal certificate verification.
