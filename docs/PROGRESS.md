@@ -18,3 +18,5 @@ The owner authorized work through M13. This is a browser playtest with implement
 | M13 | Production build, unit and browser regression, rollout checklist | Real hardware, full playthrough, release sign-off |
 
 Next actions are to close remaining content and device gates. Preserve save compatibility with schema 3 and retain previous Pages history.
+
+Published [browser playtest](https://ferdianwitama88.github.io/Everland-rpg/) from f88a5c8 as Pages revision 683bba2. Verified strict compilation, production bundle, 25 Vitest checks, five Chromium scenarios across runs and a hosted first-item smoke check. Firefox WebGL and real hardware remain blocked. Consult TEST_REPORT for reruns and scope.
