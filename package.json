@@ -1,0 +1,6 @@
+{
+  "name":"everland-rpg","version":"0.1.0","private":true,"type":"module",
+  "scripts":{"dev":"vite","build":"tsc --noEmit && vite build","test":"vitest run tests/core.test.ts","preview":"vite preview","e2e":"playwright test","hero":"blender -b --factory-startup --python-exit-code 1 -P tools/hero.py"},
+  "dependencies":{"three":"0.180.0"},
+  "devDependencies":{"@types/three":"0.180.0","@types/node":"^22.18.0","@playwright/test":"^1.56.0","vite":"^7.3.0","vitest":"^4.0.0","typescript":"^5.9.3"}
+}
