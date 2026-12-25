@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><clipPath id="c"><circle cx="50" cy="50" r="42"/></clipPath></defs>
+<circle cx="50" cy="50" r="49" fill="#744422"/><circle cx="50" cy="50" r="46" fill="#244a42" stroke="#ffdc86" stroke-width="3"/>
+<g clip-path="url(#c)"><path fill="#8bd4d2" d="M0 0h100v100H0z"/><circle cx="56" cy="33" r="15" fill="#fff6af"/>
+<path fill="#5f9383" d="m0 59 32-35 18 24 14-10 36 27v40H0z"/><path fill="ivory" d="m22 35 10-11 10 13-10-5-4 5z"/>
+<path fill="#c8d76e" d="M0 49Q60 72 100 41v59H0z"/>
+<path fill="#fff6be" d="M48 58Q81 58 58 70T66 94H33Q21 84 47 74T48 58"/>
+<path fill="#1e5946" d="M0 99V33l14 24 10-18 7 15h-4l8 14h-6l7 9-36 19M78 99 60 80l12-15h-6l13-25 12 21h-5l16 17v22z"/></g></svg>
