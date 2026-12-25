@@ -11,6 +11,7 @@ All designs below are original to Everland. Project copyright reserved, with no 
 
 Keep licenses with any future outsourced content. Runtime dependency Three.js is MIT, see public/THREE-LICENSE.txt.
 - greenvale-review · docs/greenvale.jpg, Chromium capture of this project, documentation only.
+- cottage-review · docs/cottage.jpg, in-game Chromium capture of the furnished player home, documentation only.
 
 ## M2 additions
 All items below are original, local procedural assets under the same rights as Greenvale. No new third-party files, textures or runtime packages were added.

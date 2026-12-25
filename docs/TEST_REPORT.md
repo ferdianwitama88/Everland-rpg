@@ -14,3 +14,9 @@ Verified GitHub Pages reported built for 5d4a896 from main 1c0f41e. HTTP GET ret
 - Search at quarter-unit steps from spawn reached all ten door landings using only roads and bridges. The free-movement search reached all five outdoor points. Water excluded the pond center.
 - Entered every building twice in simulation. Each cycle used a valid spawn clear of the exit trigger, walked to the exit and restored the correct exterior landing. Each disposable room mesh emitted its geometry release event. This check does not establish leak-free behavior in a long device session.
 - Reviewed six camera positions in the dev build. Moved Mira to clear Rowan at spawn. Added lamp, kiosk and pennant fading, shifted festival poles away from roofs, and marked the active door on approach. Added an in-room exit cue.
+
+### Browser regression
+
+- Verified 3/3 Playwright scenarios in Chromium with software WebGL on the production build. The first run exposed an ambiguous pause test selector after adding a second dialog. Scoped the check to the resume control and reran the complete suite. No page errors, error-level console messages or failing HTTP response checks in the final run.
+- Tested movement, camera rotation, zoom and reset, pause, time freeze, resume, multi-touch sprint and landscape resizing. The village scenario checked Mira's greeting, the 15-place directory at 390 × 844, a keyboard approach to the front door, touch entry and a keyboard return from the teal mat after resizing. Reviewed captures of the directory, arrival, interior and return.
+- Recorded 103,567 triangles in 73 draw calls at the initial 1024 × 640 view and 74,609 in 53 calls at 390 × 844. Tests use reduced pixel density. Hardware frame rate, mobile thermal behavior and long-session memory use remain pending.
