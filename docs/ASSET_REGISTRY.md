@@ -10,3 +10,4 @@ All designs below are original to Everland. Project copyright reserved, with no 
 | controls | index.html | Inline SVG, CSS, platform fonts. |
 
 Keep licenses with any future outsourced content. Runtime dependency Three.js is MIT, see public/THREE-LICENSE.txt.
+- greenvale-review · docs/greenvale.jpg, Chromium capture of this project, documentation only.
