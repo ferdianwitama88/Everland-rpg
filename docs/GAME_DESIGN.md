@@ -10,4 +10,14 @@ Mira welcomes Rowan near the main bridge. Follow her hint to the teal door of th
 - East bank · adventurer guild, blacksmith, store, restaurant, market stalls, Iris’s lodge and Festival Green.
 - Crossings · the main bridge connects the cottage to the shops. The north bridge links the town hall to the guild.
 
-Each of the ten buildings can be visited. Five villagers outside and nine residents indoors greet passing visitors. They are stand-ins without schedules or relationship simulation. Crops, stalls and the fountain are scenery. The room layout, collision and transitions support walking only. M3 starts core interaction and persistence, M4 develops farm and animal care.
+## Daily life
+
+Every resident has daily conversation and gift limits. Services are tied to their place. Check the field guide near a character, at a landmark or inside a building. A resident may offer a birthday bonus. Mira, Toma, Iris and Basil are adults eligible for an optional household after the cottage upgrade and full affinity. The household currently records marriage and a child as milestones.
+
+The farm starts with four active beds. Buy more beds, seasonal protection and irrigation independently. Clover Barn houses four animals before expansion, then ten. Each animal has a stable slot, age, health, affection, care history and product state. Special breeds and sunfruit have predictable paths.
+
+## Progress paths
+
+Every job earns its own experience. The first training unlocks a choice at level five between faster learning and income from level-ups. Rank gates add training and each guild has a delivery trial at Grandmaster. Requests can be accepted, supplied and claimed independently. New materials, tools and equipment fill the collection ledger.
+
+Whispering Forest and Ironstone Mine are open at the start. Forest → Briar Hollow → Mystic Lake → Frostpeak Mountain → Ancient Ruins → Forgotten Realm is the guardian route. Royal Capital opens after the hollow. Every cleared trail offers a one-time guild purse and chest. The final purse includes the crown. Defeat returns the traveller to Greenvale without deleting possessions.

@@ -1,5 +1,5 @@
-import {session} from './gameplay/session'
-import {tune} from './config/tuning'
+import { session } from './gameplay/session'
+import { tune } from './config/tuning'
 import * as T from 'three'
 import './ui/style.css'
 import { text } from './ui/strings'
@@ -34,10 +34,12 @@ async function start() {
   sun.shadow.bias = -0.00024
   const ambient = new T.HemisphereLight('#fff8f2', '#c4accb', 1.83)
   scene.add(sun, ambient)
-  let quality=1
+  let quality = 1
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas
-    renderer.setPixelRatio(Math.min(devicePixelRatio, quality===0?1:quality===2?2:mobile ? 1.45 : 1.8))
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, quality === 0 ? 1 : quality === 2 ? 2 : mobile ? 1.45 : 1.8),
+    )
     renderer.setSize(w, h, false)
     rig.resize(w, h)
   }
@@ -56,7 +58,8 @@ async function start() {
       veil.classList.add('on')
       window.setTimeout(() => {
         world.cross()
-        game.sync();game.change()
+        game.sync()
+        game.change()
         const inside = !!world.current
         rig.switchZone(inside, world.player.x, world.player.z)
         sky.set(inside ? '#3c3844' : '#bfe8db')
@@ -74,15 +77,29 @@ async function start() {
         })
       }, 190)
     })
-  const game=await session(world,scene,hero.scene,sun,ambient,input.stop,()=>{
-    rig.switchZone(!!world.current,world.player.x,world.player.z)
-    sky.set(world.current?'#3c3844':'#bfe8db')
-    const extent=world.current?8:34
-    Object.assign(sun.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent})
-    sun.shadow.camera.updateProjectionMatrix()
-    renderer.shadowMap.needsUpdate=true
-  },()=>!transitioning)
-  ui.mapBtn.addEventListener('click',()=>{if(world.region>=0){ui.map.close();game.view.show('Travel')}})
+  const game = await session(
+    world,
+    scene,
+    hero.scene,
+    sun,
+    ambient,
+    input.stop,
+    () => {
+      rig.switchZone(!!world.current, world.player.x, world.player.z)
+      sky.set(world.current ? '#3c3844' : '#bfe8db')
+      const extent = world.current ? 8 : 34
+      Object.assign(sun.shadow.camera, { left: -extent, right: extent, bottom: -extent, top: extent })
+      sun.shadow.camera.updateProjectionMatrix()
+      renderer.shadowMap.needsUpdate = true
+    },
+    () => !transitioning,
+  )
+  ui.mapBtn.addEventListener('click', () => {
+    if (world.region >= 0) {
+      ui.map.close()
+      game.view.show('Travel')
+    }
+  })
   const needle = document.getElementById('needle')!
   let last = performance.now(),
     time = 0
@@ -91,22 +108,30 @@ async function start() {
     const dt = Math.min(0.1, Math.max(0, (now - last) * 0.001))
     last = now
     if (input.paused) return
-    if(quality!==game.s.quality){quality=game.s.quality;resize();renderer.shadowMap.enabled=quality>0;renderer.shadowMap.needsUpdate=true}
+    if (quality !== game.s.quality) {
+      quality = game.s.quality
+      resize()
+      renderer.shadowMap.enabled = quality > 0
+      renderer.shadowMap.needsUpdate = true
+    }
     time += dt
     const player = world.player
     const cmd = transitioning ? { x: 0, z: 0, fast: false } : input.sample()
-    clock.advance(dt, () => {world.player.step(cmd,rig.yaw,game.speed());game.step(tune.step)})
+    clock.advance(dt, () => {
+      world.player.step(cmd, rig.yaw, game.speed())
+      game.step(tune.step)
+    })
     hero.update(world.player, dt)
     rig.update(hero.scene.position, dt)
     needle.style.transform = 'rotate(' + rig.yaw + 'rad)'
     world.animate(time, dt, hero.scene.position, rig.camera, rig.yaw)
     ui.update()
-    game.frame(dt)
+    game.frame(dt, rig.yaw)
     renderer.render(scene, rig.camera)
     if (loading.isConnected) loading.remove()
     if (import.meta.env.DEV || location.search === '?audit') {
       canvas.dataset.frame = JSON.stringify({
-        zone: world.current?.id ?? (world.region<0?'village':'route'+world.region),
+        zone: world.current?.id ?? (world.region < 0 ? 'village' : 'route' + world.region),
         transitioning,
         geometries: renderer.info.memory.geometries,
         x: player.x,

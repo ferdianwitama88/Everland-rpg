@@ -34,3 +34,13 @@ M5–7 simulation · 19/19 unit tests including Alert before Windup, dodge, cool
 
 ### Campaign integration
 23 Vitest checks passed. Additional checks cover the expanded wing and furnishing collision, all six weather states across 120 days, retail and stall price margins, depth-specific mine depletion and the complete region graph including three chamber encounters, seal and final crown. The route test drives combat at fixed steps with controlled distance, no lucky hits and sleep between expeditions. It does not establish browser playability or difficulty by itself.
+
+## M12–M13 · release checks in progress
+
+- Strict TypeScript and production build passed. Vite reports the existing Three.js chunk size warning. Vitest passed 24 tests across four files. The additional contract test checks delivery before payment, duplicate rewards and exclusive job choices.
+- Tested fresh onboarding on Chromium Linux at a touch viewport of 390 × 844. Named a character, picked a coat, collected the herb, claimed the welcome reward, manually saved, exported, reloaded, visited the forest, returned, imported and deliberately damaged the primary in an isolated profile. Chromium recovered the expected character and gold.
+- Separate Chromium storage test used the real persistence module at an isolated test origin. Two readers observed the same initial head, one committed, the stale writer failed and a previous valid backup survived simulated corruption and resave.
+- Corrected stylesheet order after detecting an overlapping greeting in the first capture. The original touch test had been targeting pre-layout button positions. It now gets control centers from the DOM and checks for occlusion. Normal rendering uses a higher pixel ratio than the test harness.
+- Firefox headless on this Linux host could not allocate a WebGL 2 context. This is a blocked compatibility check. No physical phone, Safari or Windows results are available.
+- Rollback drill used an isolated Git index and unreferenced local candidate and restore commits. Verified identical content to the prior Pages tree 4510a60 and preserved ancestry. No published branch was rolled back.
+Touch regression passed with the joystick and sprint control tested together, camera drag, landscape sizing, pause, resume and the status-to-greeting boundary. Recorded spawn counters of 55 calls and 73,341 triangles in portrait, 75 calls and 102,299 triangles on desktop.

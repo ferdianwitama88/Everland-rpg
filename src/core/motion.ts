@@ -4,10 +4,11 @@ export type Point = { x: number; z: number }
 export type Box = Point & { w: number; d: number }
 export type Command = Point & { fast: boolean }
 export const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(x, b))
-export function blocks({ x, z }: Point, boxes: Box[], indoors: boolean | "wild" | "suite" = false) {
-  if (indoors==="wild"){if(Math.max(Math.abs(x),Math.abs(z))>8.7)return true}
-  else if (indoors) {
-    if ((x < -4.58 || x > (indoors==="suite"?8.6:4.58)) || Math.abs(z) > 3.52) return true
+export function blocks({ x, z }: Point, boxes: Box[], indoors: boolean | 'wild' | 'suite' = false) {
+  if (indoors === 'wild') {
+    if (Math.max(Math.abs(x), Math.abs(z)) > 8.7) return true
+  } else if (indoors) {
+    if (x < -4.58 || x > (indoors === 'suite' ? 8.6 : 4.58) || Math.abs(z) > 3.52) return true
   } else {
     if (Math.max(Math.abs(x), Math.abs(z)) > t.bounds) return true
     if (
@@ -30,10 +31,10 @@ export class Traveller {
   gait = 'Idle'
   constructor(
     private boxes: Box[],
-    private indoors: boolean | "wild" | "suite" = false,
+    private indoors: boolean | 'wild' | 'suite' = false,
   ) {}
-  step({ x, z, fast }: Command, yaw: number,speed=1) {
-    const scale = speed*((fast ? t.sprint : t.walk) * t.step) / Math.max(1, Math.hypot(x, z))
+  step({ x, z, fast }: Command, yaw: number, speed = 1) {
+    const scale = (speed * ((fast ? t.sprint : t.walk) * t.step)) / Math.max(1, Math.hypot(x, z))
     const dx = (x * Math.cos(yaw) + z * Math.sin(yaw)) * scale
     const dz = (z * Math.cos(yaw) - x * Math.sin(yaw)) * scale
     const beforeX = this.x,

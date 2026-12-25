@@ -1,4 +1,4 @@
-import type {Game} from '../gameplay/state'
+import type { Game } from '../gameplay/state'
 import { Group, MathUtils, Object3D } from 'three'
 import type { Box, Point } from '../core/motion'
 import { Batch, bark, cream, oak } from '../world/palette'
@@ -122,7 +122,7 @@ export function residents(root: Object3D, solids: Box[], site?: Building) {
       people.push({ name, line, hat, color: site.color, x: counter ? 0 : 1.196, z: counter ? -1.88 : -1.12 })
     }
   }
-  const start=solids.length
+  const start = solids.length
   const figures = people.map((p, i) => {
     const model = person(p, site ? site.id.length : i)
     model.rotation.y = !site && p.x < 0 ? 1 : 0
@@ -130,22 +130,26 @@ export function residents(root: Object3D, solids: Box[], site?: Building) {
     group.add(model)
     return model
   })
-  return (time: number, dt: number, player: Point,state?:Game) => {
+  return (time: number, dt: number, player: Point, state?: Game) => {
     let speaker: Resident | undefined
     figures.forEach((f, i) => {
-      const local=people[i], collider=solids[start+i]
-      const morning=state?.minutes??420
-      const wet=state&&[2,3,5].includes(state.weather)
-      const shift=site?0:wet?-.44:morning>=840?.42:0
-      const rest=morning<360||morning>=1200
-      f.visible=!rest
-      if(rest){collider.x=100;return}
-      const next=local.x+shift
-      if(Math.hypot(player.x-next,player.z-local.z)>.71){
-        f.position.x=MathUtils.damp(f.position.x,next,1.4,dt)
-        collider.x=f.position.x
+      const local = people[i],
+        collider = solids[start + i]
+      const morning = state?.minutes ?? 420
+      const wet = state && [2, 3, 5].includes(state.weather)
+      const shift = site ? 0 : wet ? -0.44 : morning >= 840 ? 0.42 : 0
+      const rest = morning < 360 || morning >= 1200
+      f.visible = !rest
+      if (rest) {
+        collider.x = 100
+        return
       }
-      const p={...local,x:f.position.x},
+      const next = local.x + shift
+      if (Math.hypot(player.x - next, player.z - local.z) > 0.71) {
+        f.position.x = MathUtils.damp(f.position.x, next, 1.4, dt)
+        collider.x = f.position.x
+      }
+      const p = { ...local, x: f.position.x },
         d = distance(player, p)
       if (d < 2.19) speaker = p
       const yaw = d < 3.65 ? Math.atan2(player.x - p.x, player.z - p.z) : Math.sin(time * 0.58 + i) * 0.244

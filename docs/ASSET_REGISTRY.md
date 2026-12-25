@@ -23,3 +23,16 @@ All items below are original, local procedural assets under the same rights as G
 | village-districts | src/world/districts.ts | Crop rows, fenced pasture, scarecrow, stalls, pond, fountain and garlands. Occluders fade independently. |
 | interiors | src/world/room.ts | Ten layouts from reusable cutaway walls, windows, rugs, workbenches, tables, beds, books, hearths and lamps. Animated firelight. |
 | neighbours | src/entities/residents.ts | Four headwear and hair variants, solid vertex colors, idle movement and procedural turning. No animation clips. |
+
+## Adventure build
+
+Original local procedural content. No new third-party runtime media.
+
+| ID | Location | Construction |
+|---|---|---|
+| routes | src/world/expedition.ts | District palettes, trail, gate, low-poly guardian, telegraph ring and regional landmarks. Disposable vertex-colored batches. |
+| field-life | src/world/homestead.ts | Crop stage meshes, farm animals, resource markers, chair and lamp. Runtime sway and bob. |
+| cottage-extension | src/world/room.ts | Additional cutaway floor, shelf and rug. |
+| travel-kit | src/engine/effects.ts | Procedural tool, shield, crown and outfit palette. Rain and snow point buffer. |
+| valley-motif | src/audio/sound.ts | Original Web Audio oscillator motif, ambient bass and action tones. No fetched audio. |
+| guide | src/ui/book.css | Responsive HTML controls. System fonts and text glyphs. |

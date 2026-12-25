@@ -1,7 +1,20 @@
-# M2 · Greenvale Village
+# Adventure playtest · M13 validation in progress
 
-M2.A, M2.B and M2.C are implemented and tested. All ten doors connect to the roads across two bridges. Five outdoor destinations, a local map and 14 provisional residents support exploration. Interiors use independent lighting and release their meshes on exit.
+The owner authorized work through M13. This is a browser playtest with implementation across the roadmap. Keep the release gate open. See KNOWN_ISSUES.md for content gaps and TEST_REPORT.md for evidence. Do not infer final feature acceptance from the existence of a playable route.
 
-Strict TypeScript and production build succeeded. Vitest passed 10/10, including two visits to each interior in simulation. Chromium passed 3/3 browser scenarios, including a full cottage visit. See TEST_REPORT.md and KNOWN_ISSUES.md for scope, rendering costs and outstanding device tests.
+| Stage | Working scope | Outstanding |
+|---|---|---|
+| M0–2 | Build system, hero, controls, Greenvale, ten interiors, two bridges | Hardware review |
+| M3 | Inventory, gear, stats, local save and transfer | Full item-instance UX, device suspension |
+| M4 | Plots, seasonal growth, mutations, care, breeding, farm and barn upgrades | Animal behavior and upgrade art |
+| M5 | Timed attacks, spells, pursuit, dodge, three chambers, loot and defeat | Full combat set and handcrafted encounter variety |
+| M6 | Ten jobs, XP, tier gates, specialties and mastery trials | Long progression study and wider job trees |
+| M7 | Mining, gathering, fishing, stations, store and trade | Recipe variety, duration and enhancement |
+| M8 | Clock, weather, relationships, seasonal fairs, family state | Itineraries, festival scenes, family content |
+| M9 | Furnished wing, placement checks, six stall specialties | Shop spaces and household depth |
+| M10 | Routes, waypoints, lake, capital, mountain and ruins | District and exploration depth |
+| M11 | Collections, requests, rare paths, final guardian and crown | Complete journal categories and content |
+| M12 | Dynamic light, weather, props, original sound, HUD and guide | Device profiling, accessibility, clips, language coverage |
+| M13 | Production build, unit and browser regression, rollout checklist | Real hardware, full playthrough, release sign-off |
 
-Verified public delivery of main 015165e on GitHub Pages at 4510a60, including the hosted touch map and all application files. M2 is complete. Next action is owner review of navigation and visuals on target devices. M3 has not started.
+Next actions are to close remaining content and device gates. Preserve save compatibility with schema 3 and retain previous Pages history.
