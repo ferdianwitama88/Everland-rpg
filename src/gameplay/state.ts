@@ -10,7 +10,7 @@ return {version:2,name:'Rowan',outfit:0,created:false,x:0,z:0,room:'',region:-1,
  herd:list(rules.animalSlots,()=>({species:-1,hp:100,joy:0,age:0,fed:false,pet:false,ready:false,rare:false})),
  bonds:dict(neighbours,()=>({love:0,talk:0,gift:0})),spouse:'',child:false,festival:0,
  journeys:regions.map(()=>({visited:false,cleared:false,claimed:false,chest:false})),depth:1,puzzle:0,checkpoint:0,
- nodes:list(32,()=>({ready:0,hits:0})),fish:0,expanded:false,decor:list(8,()=>({item:'',rotation:0})),
+ nodes:list(40,()=>({ready:0,hits:0})),fish:0,expanded:false,decor:list(8,()=>({item:'',rotation:0})),
  stock:counts(),sold:counts(),market:0,price:110,reputation:0,income:0,shopLevel:0,
  tutorial:false,collection:false,quality:1,music:20,effects:60,ambience:24,spell:0}
 }
