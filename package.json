@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run tests/core.test.ts",
+    "test": "vitest run .test.ts",
     "preview": "vite preview",
     "e2e": "playwright test",
     "hero": "blender -b --factory-startup --python-exit-code 1 -P tools/hero.py",

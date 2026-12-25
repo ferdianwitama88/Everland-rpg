@@ -1,6 +1,6 @@
 # Everland development contract
 Every new session must read this file, docs/PROGRESS.md and the relevant sections of docs/MASTER_PLAN.md, ROADMAP.md and KNOWN_ISSUES.md. Check Git status, preserve user edits and history. The owner’s plan is authoritative. Use GitHub as the source of truth.
-M1 review gate cleared by owner. Current scope ends at M2. Obtain approval for core design, stack or platform changes, paid services, important deletions or hard-to-reverse work.
+Owner authorized M3 through M13 without intermediate review. Preserve all testing gates. Obtain approval for core design, stack or platform changes, paid services, important deletions or hard-to-reverse work.
 Plan → implement → test → audit → fix → document → commit. Keep strict TypeScript, deterministic simulation, isolated render and input adapters, data-driven balance, localized English UI, free runtime and original or licensed local assets. Document asset provenance. No secrets or duplicate backups.
 Run npm test and npm run build, then npm run e2e for browser changes. Review desktop and phone layouts, console, collisions, lifecycle, performance and applicable data integrity risks per §43. Distinguish Implemented, Tested, Verified, Blocked and Pending. Never infer real device results from emulation.
 Update progress, test report, issues, registry, balancing and changelog where applicable. Commit meaningful changes. Report milestone, completed work, tests, issues and next action briefly.

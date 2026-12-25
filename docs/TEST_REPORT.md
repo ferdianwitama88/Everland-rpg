@@ -26,3 +26,6 @@ Verified GitHub Pages reported built for 5d4a896 from main 1c0f41e. HTTP GET ret
 GitHub Pages reported built for gh-pages revision 4510a60 from main 015165e. TLS-verified downloads matched the production HTML at the root and all seven deployed application files byte for byte, including the Three.js license and Rowan GLB.
 
 A separate Chromium touch smoke test at [the public URL](https://ferdianwitama88.github.io/Everland-rpg/) rendered Greenvale at 390 × 844, displayed Mira's greeting, opened the map with 15 entries and closed it. All observed HTTP responses were 200 with no error-level browser or page events. As with M1, this disposable browser context bypassed the Cloud proxy certificate issue. The independent curl checks used normal certificate verification.
+
+## M3 domain
+12/12 unit tests including prior regression, equipped item protection, atomic failure and migration. Strict compilation passed. Browser integration pending.

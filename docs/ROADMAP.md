@@ -1,5 +1,5 @@
 # Delivery and acceptance
-Each numbered step must meet its check plus the applicable audit in MASTER_PLAN §43 before closing. Features beyond M1 await review.
+Each numbered step must meet its check plus the applicable audit in MASTER_PLAN §43 before closing. Owner authorized continuous development through M13.
 
 | Stage | A · deliverable and check | B · deliverable and check | C · deliverable and check |
 |---|---|---|---|
