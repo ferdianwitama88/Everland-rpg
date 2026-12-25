@@ -29,3 +29,4 @@ A separate Chromium touch smoke test at [the public URL](https://ferdianwitama88
 
 ## M3 domain
 12/12 unit tests including prior regression, equipped item protection, atomic failure and migration. Strict compilation passed. Browser integration pending.
+M4 simulation · 15 tests passed. Three nights allow two wool collections and a third pending product. Checked growth, care, reproduction, upgrades, stock and gifts.
