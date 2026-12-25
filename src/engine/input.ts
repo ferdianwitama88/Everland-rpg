@@ -1,6 +1,7 @@
 import type {CameraRig} from './camera'
 import {text} from '../ui/strings'
-export function controls(canvas:HTMLCanvasElement,rig:CameraRig){
+import type {villageUI} from '../ui/village'
+export function controls(canvas:HTMLCanvasElement,rig:CameraRig,ui:ReturnType<typeof villageUI>,cross:()=>void){
  const key=new Set<string>(),points=new Map<number,PointerEvent>()
  const id=(s:string)=>document.getElementById(s)!
  const stick=id('stick'),knob=stick.firstElementChild as HTMLElement,run=id('run')
@@ -25,10 +26,18 @@ export function controls(canvas:HTMLCanvasElement,rig:CameraRig){
  id('reset').onclick=()=>rig.reset()
  id('plus').onclick=()=>rig.magnify(1.18)
  id('minus').onclick=()=>rig.magnify(1/1.18)
+ ui.mapBtn.onclick=()=>{stop();ui.show()}
+ ui.button.onclick=()=>{stop();cross()}
  window.addEventListener('blur',stop)
  document.addEventListener('visibilitychange',stop)
  window.addEventListener('keydown',e=>{
    if(e.repeat||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.code==='KeyM'){stop();ui.show();return}
+   if(ui.map.open)return
+   if(e.code==='KeyE'||e.code==='Space'){
+     if(!ui.button.hidden){e.preventDefault();stop();cross()}
+     return
+   }
    if(e.code==='Escape')return pause()
    if(e.code==='KeyQ')rig.desired-=Math.PI/4
    if(e.code==='KeyR')rig.desired+=Math.PI/4
@@ -66,7 +75,7 @@ export function controls(canvas:HTMLCanvasElement,rig:CameraRig){
  run.onpointerdown=e=>{sprint=e.pointerId;run.setPointerCapture(sprint);run.classList.add('active')}
  run.onlostpointercapture=()=>{sprint=-1;run.classList.remove('active')}
  const held=(a:string,b:string)=>Number(key.has(a)||key.has(b))
- return {get paused(){return dialog.open||document.hidden},
+ return {stop,get paused(){return dialog.open||ui.map.open||document.hidden},
  sample:()=>({
    x:axis.x+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),
    z:axis.z+held('KeyS','ArrowDown')-held('KeyW','ArrowUp'),

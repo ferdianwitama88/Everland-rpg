@@ -80,3 +80,36 @@ it('connects every entrance by road and each outdoor district by foot',()=>{
  for(const z of bridges)expect(route({x:t.riverX,z})).toBe(true)
  expect(free(t.pond)).toBe(false)
 },30000)
+
+import {Zones} from '../src/world/zones'
+import {threshold} from '../src/world/room'
+it('round-trips all buildings twice without orphan rooms or blocked exits',()=>{
+ const scene=new Scene(),world=new Zones(scene)
+ const outside=scene.children[0]
+ expect(world.cross()).toBe(false)
+ for(let i=0;i<2;i++)for(const site of buildings){
+  Object.assign(world.player,door(site))
+  expect(world.cross(),site.id).toBe(true)
+  expect(world.current?.id).toBe(site.id)
+  expect(scene.children.length).toBe(1)
+  expect(world.cross()).toBe(false)
+  const room=scene.children[0]
+  let released=0,count=0
+  room.traverse(obj=>{
+    if('geometry' in obj && obj.geometry instanceof BufferGeometry){
+      count++
+      obj.geometry.addEventListener('dispose',()=>released++)
+    }
+  })
+  for(let j=0;j<29;j++)world.player.step({x:0,z:1,fast:false},0)
+  expect(world.player.z).toBeCloseTo(threshold.z,0)
+  expect(world.cross()).toBe(true)
+  expect(count).toBeGreaterThan(1)
+  expect(released).toBe(count)
+  expect(room.children).toHaveLength(0)
+  expect(scene.children[0]===outside).toBe(true)
+  expect(blocks(world.player,world.village.solids)).toBe(false)
+  expect(world.player.x).toBe(site.x)
+ }
+},45000)
+import {BufferGeometry} from 'three'

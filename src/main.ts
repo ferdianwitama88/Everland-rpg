@@ -3,16 +3,18 @@ import './ui/style.css'
 import {text} from './ui/strings'
 import {CameraRig} from './engine/camera'
 import {controls} from './engine/input'
-import {Clock,Traveller} from './core/motion'
+import {Clock} from './core/motion'
 import {loadHero} from './entities/hero'
-import {village} from './world/village'
+import {Zones} from './world/zones'
+import {villageUI} from './ui/village'
+import './ui/village.css'
 
 const loading=document.querySelector<HTMLElement>('#loading')!
 async function start(){
  const canvas=document.querySelector('canvas')!
  const renderer=new T.WebGLRenderer({canvas,antialias:true})
  const scene=new T.Scene(),rig=new CameraRig()
- scene.background=new T.Color('#bfe8db')
+ const sky=scene.background=new T.Color('#bfe8db')
  scene.fog=new T.Fog('#cfe6d1',42,67)
  const mobile=matchMedia('(pointer:coarse)').matches
  renderer.shadowMap.enabled=true
@@ -20,12 +22,13 @@ async function start(){
  renderer.shadowMap.autoUpdate=false
  renderer.shadowMap.needsUpdate=true
  const sun=new T.DirectionalLight('#fff0ce',2.05)
- sun.position.set(-11,19,8)
+ sun.position.set(-22,38,16)
  sun.castShadow=true
  sun.shadow.mapSize.setScalar(2048)
- Object.assign(sun.shadow.camera,{left:-24,right:24,bottom:-24,top:24,near:.1,far:65})
+ Object.assign(sun.shadow.camera,{left:-34,right:34,bottom:-34,top:34,near:.1,far:99})
  sun.shadow.normalBias=.032;sun.shadow.bias=-.00024
- scene.add(sun,new T.HemisphereLight('#fff8f2','#c4accb',1.83))
+ const ambient=new T.HemisphereLight('#fff8f2','#c4accb',1.83)
+ scene.add(sun,ambient)
  function resize(){
    const {clientWidth:w,clientHeight:h}=canvas
    renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.45:1.8))
@@ -33,9 +36,33 @@ async function start(){
  }
  resize();window.addEventListener('resize',resize)
  const hero=await loadHero()
- const world=village(scene)
+ const world=new Zones(scene),ui=villageUI(world)
  scene.add(hero.scene)
- const clock=new Clock(),player=new Traveller(world.solids),input=controls(canvas,rig)
+ const veil=document.getElementById('veil')!
+ let transitioning=false
+ const clock=new Clock(),input=controls(canvas,rig,ui,()=>{
+   if(transitioning||!world.action)return
+   transitioning=true
+   veil.classList.add('on')
+   window.setTimeout(()=>{
+     world.cross()
+     const inside=!!world.current
+     rig.switchZone(inside,world.player.x,world.player.z)
+     sky.set(inside?'#3c3844':'#bfe8db')
+     ambient.intensity=inside?1.56:1.83
+     sun.intensity=inside?1.41:2.05
+     const extent=inside?8:34
+     Object.assign(sun.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent})
+     sun.shadow.camera.updateProjectionMatrix()
+     renderer.shadowMap.needsUpdate=true
+     input.stop()
+     ui.update()
+     requestAnimationFrame(()=>{
+       veil.classList.remove('on')
+       window.setTimeout(()=>transitioning=false,180)
+     })
+   },190)
+ })
  const needle=document.getElementById('needle')!
  let last=performance.now(),time=0
  document.addEventListener('visibilitychange',()=>last=performance.now())
@@ -43,16 +70,18 @@ async function start(){
    const dt=Math.min(.1,Math.max(0,(now-last)*.001));last=now
    if(input.paused)return
    time+=dt
-   const cmd=input.sample()
+   const player=world.player
+   const cmd=transitioning?{x:0,z:0,fast:false}:input.sample()
    clock.advance(dt,()=>player.step(cmd,rig.yaw))
+   ui.update()
    hero.update(player,dt)
    rig.update(hero.scene.position,dt)
    needle.style.transform='rotate('+rig.yaw+'rad)'
-   world.animate(time,dt,hero.scene.position,rig.camera)
+   world.animate(time,dt,hero.scene.position,rig.camera,rig.yaw)
    renderer.render(scene,rig.camera)
    if(loading.isConnected)loading.remove()
    if(import.meta.env.DEV||location.search==='?audit'){
-     canvas.dataset.frame=JSON.stringify({x:player.x,z:player.z,gait:player.gait,yaw:rig.yaw,zoom:rig.camera.zoom,time,...renderer.info.render})
+     canvas.dataset.frame=JSON.stringify({zone:world.current?.id??"village",transitioning,geometries:renderer.info.memory.geometries,x:player.x,z:player.z,gait:player.gait,yaw:rig.yaw,zoom:rig.camera.zoom,time,...renderer.info.render})
    }
  })
 }

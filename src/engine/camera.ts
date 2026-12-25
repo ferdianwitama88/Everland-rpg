@@ -3,6 +3,19 @@ import {tune} from '../config/tuning'
 import {clamp} from '../core/motion'
 export class CameraRig{
  readonly camera=new OrthographicCamera(-1,1,1,-1,.1,100)
+ private outside?:{yaw:number,zoom:number}
+ switchZone(inside:boolean,x:number,z:number){
+   if(inside){
+     this.outside={yaw:this.desired,zoom:this.zoom}
+     this.desired=.19;this.zoom=1.25
+   }else if(this.outside){
+     this.desired=this.outside.yaw;this.zoom=this.outside.zoom
+     this.outside=undefined
+   }
+   this.yaw=this.desired
+   this.camera.zoom=this.zoom
+   this.target.set(x,.96,z)
+ }
  private target=new Vector3(0,.96,0)
  yaw:number=tune.yaw
  desired=this.yaw
