@@ -54,3 +54,29 @@ it('matches the authored village to the route from spawn across the bridge',()=>
  expect(blocks({x:-4.55,z:-5.16},solids)).toBe(true)
  expect(blocks({x:2.03,z:.57},solids)).toBe(true)
 },20000)
+
+import {areas,buildings,door,roadDistance,bridges} from '../src/world/plan'
+import type {Point} from '../src/core/motion'
+function flood(allowed:(p:Point)=>boolean){
+ const open=[{x:0,z:0}],seen=new Set<string>(['0,0'])
+ for(let i=0;i<open.length;i++)for(const [dx,dz] of [[.25,0],[-.25,0],[0,.25],[0,-.25]]){
+   const x=open[i].x+dx,z=open[i].z+dz,key=x+','+z
+   if(!seen.has(key)&&allowed({x,z})){
+     seen.add(key);open.push({x,z})
+   }
+ }
+ return (p:Point)=>seen.has(Math.round(p.x*4)/4+','+Math.round(p.z*4)/4)
+}
+it('connects every entrance by road and each outdoor district by foot',()=>{
+ const {solids}=village(new Scene())
+ const free=(p:Point)=>!blocks(p,solids)
+ const route=flood(p=>free(p)&&(roadDistance(p.x,p.z)<0||Math.abs(p.x-t.riverX)<3&&bridges.some(z=>Math.abs(z-p.z)<1)))
+ for(const b of buildings){
+   expect(free(door(b)),b.id).toBe(true)
+   expect(route(door(b)),b.id).toBe(true)
+ }
+ const walk=flood(free)
+ for(const a of areas)expect(walk(a),a.name).toBe(true)
+ for(const z of bridges)expect(route({x:t.riverX,z})).toBe(true)
+ expect(free(t.pond)).toBe(false)
+},30000)

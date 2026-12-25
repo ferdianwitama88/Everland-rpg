@@ -1,18 +1,24 @@
 import {Batch,oak,timber,bark,stone,cream,leaf,random} from './palette'
-const rng=random(43)
+import type {Building} from './plan'
+import {facade} from './facade'
+import {Color} from 'three'
 export function flowers(b:Batch,x:number,y:number,z:number){
+ const rng=random(Math.floor(1000*x+z*713))
  for(let i=0;i<6;i++){
    const u=x+rng()*.7-.35,v=z+rng()*.32-.16
    b.rock(leaf,u,y,v,.18,.155,.17)
    b.rock(['#ff6951','#fff4db','#ffc638'][i%3],u,y+.145,v,.094)
  }
 }
-export function cottage(teal:boolean){
+export function cottage(building:Building){
+ const teal=building.id!=='home'
+ const rng=random(building.x*2018)
+ const shades=[.42,.77,1,1.27].map(v=>'#'+new Color(building.color).multiplyScalar(v).getHexString())
  const b=new Batch()
- const roof=teal?['#29687a','#397f88','#45a5a0','#479396']:['#a43727','#d84b2d','#ed6037','#f17940']
+ const roof=teal?shades:['#a43727','#d84b2d','#ed6037','#f17940']
  b.box(stone,0,.23,0,5.29,.51,4.1)
  for(let i=-4;i<=4;i++)b.box(i%2?stone:'#928475',i*.57,.24,2.073,.53,.37,.17)
- b.box(cream,0,1.73,0,5,2.63,3.96)
+ b.box(building.id==='barn'?'#b64734':cream,0,1.73,0,5,2.63,3.96)
  for(const s of [-1,1]){
    for(const x of [-2.46,-.79,.79,2.46])b.box(timber,x,1.72,s*1.982,.148,2.7,.14)
    for(const z of [-1,0,1])b.box(timber,s*2.49,1.74,z,.15,2.68,.122)
@@ -61,9 +67,11 @@ export function cottage(teal:boolean){
   b.box(timber,0,3.88,v*2.302,.068,.738,.064)
   b.box(timber,0,3.88,v*2.302,.738,.068,.064)
  }
+ facade(b,building)
  return b.mesh()
 }
 export function tree(pine:boolean,hue:number){
+ const rng=random(hue*27)
  const b=new Batch()
  b.tube(timber,0,1.25,0,.145,.338,2.5,7)
  for(const s of [-1,1])b.tube(timber,.4*s,1.635,0,.085,.152,1.315,6,-s*.81)
