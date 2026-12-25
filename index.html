@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everland · A New Life</title><meta name="theme-color" content="#21493c">
+<link rel="icon" href="./crest.svg">
+</head><body>
+<canvas id="view" aria-label="Greenvale Village, 3D scene"></canvas>
+<header><img alt="" src="./crest.svg"><div><small>EVERLAND</small><h1>Greenvale Village</h1></div></header>
+<nav>
+<button id="reset" title="Reset view (Home)" aria-label="Reset view"><span id="needle"><b>N</b><svg viewBox="0 0 40 40"><path fill="#ae412e" d="M20 2 27 22 20 19 13 22Z"/><path fill="#375d51" d="M20 38 27 18 20 21 13 18Z"/><circle cx="20" cy="20" r="3" fill="#db9e41"/></svg></span></button>
+<button id="pause" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" rx="1.5" width="5" height="16"/><rect x="14" y="4" rx="1.5" width="5" height="16"/></svg></button>
+</nav>
+<div id="keys"><kbd>W A S D</kbd> Move <i></i><kbd>Shift</kbd> Sprint <i></i><kbd>Q</kbd><kbd>R</kbd> Rotate <i></i><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/></svg> Zoom</div>
+<div id="stick"><span></span></div>
+<button id="run" aria-label="Hold to sprint"><svg viewBox="0 0 32 32"><circle cx="21" cy="5" r="3" fill="currentColor"/><path d="M7 15l5-6 6 2-5 9 7 3-2 7m-6-10-4 6H2m16-15 5 6 6-4"/></svg></button>
+<aside><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></aside>
+<dialog><img src="./crest.svg" alt=""><small>EVERLAND</small><h2>A New Life</h2>
+<p id="guide"></p><button id="resume"></button></dialog>
+<div id="loading" role="status">Opening Greenvale…</div>
+<script type="module" src="/src/main.ts"></script></body></html>

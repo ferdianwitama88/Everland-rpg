@@ -42,7 +42,7 @@ export function cottage(teal:boolean){
    }
    b.box(bark,s*3.084,2.844,0,.174,.246,5.32)
    for(const v of [-1.52,1.52]){
-     b.box(oak,s*2.6,2.48,v,.159,.973,.158,0,0,-s*.78)
+     b.box(oak,s*2.6,2.36,v,.159,.735,.158,0,0,-s*.78)
    }
  }
  for(let i=0;i<11;i++)b.tube(roof[0],0,5.23,-2.52+i*.5,.22,.22,.49,8) // ridge caps

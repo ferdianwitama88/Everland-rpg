@@ -1,1 +1,6 @@
-# Pending · strict build, Vitest and browser tests
+# M0 and M1 audit
+- Verified on Cloud Linux, Node 24.22.3. Fresh npm ci in an isolated directory installed the lockfile. TypeScript strict and Vite production build completed. Three.js chunk exceeds Vite's default size advisory.
+- Verified with Vitest, 7/7. Fixed-rate invariance, diagonal speed, bounded catch-up, sprint after camera rotation, wall contact, world bounds, bridge crossing, GLB skin and clip names, actual route and prop collisions.
+- Tested in Playwright using installed Chromium and software WebGL. Both scenarios passed with no error-level console or page errors or failed HTTP status checks. Keyboard movement, R, wheel, Home, pause, simulation freeze and resume. Touch stick plus sprint, drag rotation, landscape resize and viewport fit. Browser tests use reduced device scale to limit CPU rasterization cost.
+- Visual review of Chromium at 1280×768, 390×844 and 844×390. Corrected a river rock protruding into the bridge and reduced submitted geometry with spatial batches. After changes, initial desktop frame at 1024×640 had 90,898 triangles in 66 calls, portrait at 390×844 had 70,082 in 48 calls. These are renderer counters, not device benchmarks.
+- Pending physical Android, iOS Safari, desktop Windows, frame pacing, thermal and memory soak, detailed gait and visual approval. Save corruption, duplication, economy and zone streaming checks are deferred until those systems exist.

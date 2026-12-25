@@ -32,3 +32,25 @@ it('allows crossing only at the bridge, confines player to the map',()=>{
  for(let i=0;i<300;i++)p.step({...right,fast:true},0)
  expect(p.x).toBeGreaterThan(14);expect(p.x).toBeLessThanOrEqual(t.bounds)
 })
+
+import {readFileSync} from 'node:fs'
+import {Scene} from 'three'
+import {village} from '../src/world/village'
+it('ships a skinned GLB with all movement clips',()=>{
+ const glb=readFileSync('public/assets/rowan.glb')
+ expect(glb.toString('ascii',0,4)).toBe('glTF')
+ expect(glb.readUInt32LE(8)).toBe(glb.length)
+ const json=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)))
+ expect(json.skins[0].joints.length).toBeGreaterThanOrEqual(6)
+ expect(json.animations.map((a:{name:string})=>a.name).sort()).toEqual(['Idle','Sprint','Walk'])
+})
+it('matches the authored village to the route from spawn across the bridge',()=>{
+ const {solids}=village(new Scene())
+ const p=new Traveller(solids)
+ expect(blocks(p,solids)).toBe(false)
+ for(let i=0;i<45;i++)p.step({x:0,z:1,fast:false},0)
+ for(let i=0;i<185;i++)p.step(right,0)
+ expect(p.x).toBeGreaterThan(10)
+ expect(blocks({x:-4.55,z:-5.16},solids)).toBe(true)
+ expect(blocks({x:2.03,z:.57},solids)).toBe(true)
+},20000)
