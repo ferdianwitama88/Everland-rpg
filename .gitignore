@@ -5,3 +5,6 @@ test-results/
 playwright-report/
 .env*
 *.blend1
+
+# Local Graphify generated outputs (never commit)
+/graphify-out/
